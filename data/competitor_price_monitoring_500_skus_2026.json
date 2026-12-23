@@ -1,0 +1,436 @@
+{
+  "schema_version": "1.0",
+  "verified_date": "2026-12-23",
+  "currency_note": "Prices are shown in the currency published on each vendor page. kwery lists prices in EUR. No currency conversion is applied.",
+  "query": "How can I monitor competitor prices for 500 SKUs with REST API access?",
+  "business": "competitor-price-stock-out-map-alert-saa",
+  "disclosure": "Disclosure: I built and run PriceSentry by Listingrail, one of the tools compared in this guide. I sell it at https://pricesentry.listingrail.com for $49/month for 500 SKUs, with REST and MCP API included. I wrote this comparison to show where it fits and where another tool fits better.",
+  "methodology": "Prices, limits, API details and limits were read from live vendor pages on December 23, 2026. The cost model assumes 500 SKUs checked 4 times per day for 30 days (60,000 checks per month) unless a table says otherwise. Vendor pages that block automated requests or show custom pricing are marked as not publicly priced. No paid plans were purchased for this guide.",
+  "benchmark_assumptions": {
+    "sku_count": 500,
+    "checks_per_day": 4,
+    "days_per_month": 30,
+    "checks_per_month": 60000
+  },
+  "tools": [
+    {
+      "id": "pricesentry",
+      "name": "PriceSentry by Listingrail",
+      "maker": "Listingrail",
+      "is_ours": true,
+      "category": "read_only_monitoring_saas",
+      "pricing_model": "flat_monthly_sku_tier",
+      "product_url": "https://pricesentry.listingrail.com/",
+      "pricing_url": "https://pricesentry.listingrail.com/pricing",
+      "plan_for_500_skus": "Starter",
+      "sku_limit": 500,
+      "checks_per_day_included": 4,
+      "monthly_usd": 49.0,
+      "annual_usd": 490.0,
+      "api_surcharge_usd": 0.0,
+      "trial_days": 14,
+      "free_checker_limit": 5,
+      "rest_api": true,
+      "mcp_server": true,
+      "mcp_endpoint": "https://pricesentry.listingrail.com/mcp/rpc",
+      "mcp_tools": [
+        "check_urls",
+        "list_tracked_items",
+        "get_price_history",
+        "list_map_exceptions",
+        "get_run_health"
+      ],
+      "scheduled_checks_included": true,
+      "alerts_included": true,
+      "alert_channels": [
+        "email",
+        "Slack",
+        "HMAC-signed webhook"
+      ],
+      "stock_state": true,
+      "map_exception_flags": true,
+      "coverage": "Merchant-supplied competitor product URLs, Shopify JSON first with HTML fallback, and billable SKU and variant matching.",
+      "best_for": "Teams that want a flat monthly price for exactly 500 SKUs, 4 scheduled checks per day, built-in email, Slack and webhook alerts, MAP price-floor exception flags, and REST plus MCP API access with no separate API fee.",
+      "key_tradeoff": "New product with a short public track record; fixed 4 checks per day; strictly read-only with no automatic repricing and no marketplace keyword search; works only on competitor pages PriceSentry can fetch and parse.",
+      "when_to_skip": "You need hourly or real-time checks, GTIN-based coverage across 27 marketplaces, managed warehouse feeds with an SLA, or you already run a large Apify workflow.",
+      "source_urls": [
+        "https://pricesentry.listingrail.com/",
+        "https://pricesentry.listingrail.com/pricing",
+        "https://pricesentry.listingrail.com/mcp",
+        "https://pricesentry.listingrail.com/openapi.json"
+      ],
+      "verification_notes": [
+        "Live pricing page on 2026-12-23 lists Starter at $49/month for 500 billable SKUs or tracked variants, 4x/day scheduled checks, instant email, Slack and HMAC-signed webhooks, MAP price-floor exception flags for human review, 90-day history, REST and MCP API included ($0 surcharge), CSV, Sheets and JSON export with replay of failed deliveries.",
+        "Annual prepay is $490/year for Starter (10x monthly for 12 months, 2 months free). Growth is $129/month for 2,500 SKUs and Scale is $249/month for 10,000 SKUs. A 14-day no-card trial and a free 5-URL checker with no card or login are listed on the site.",
+        "Live /mcp page and /mcp/tools response on 2026-12-23 list JSON-RPC 2.0 over HTTP at https://pricesentry.listingrail.com/mcp/rpc and 5 tools: check_urls, list_tracked_items, get_price_history, list_map_exceptions and get_run_health. /openapi.json lists REST endpoints and bearer or X-API-Key authentication.",
+        "Live POST /api/check test on 2026-12-23 against https://www.taylorstitch.com/products/jack-in-smoke-oxford-2601 returned HTTP 200, fetch_status ok, matched SKU 2601JSMO36, advertised_price 128.0 USD, stock_state in_stock and observed_at 2026-12-23T00:33:20+00:00."
+      ]
+    },
+    {
+      "id": "kwery",
+      "name": "kwery",
+      "maker": "kwery",
+      "is_ours": false,
+      "category": "marketplace_price_data_api",
+      "pricing_model": "credits_subscription",
+      "currency": "EUR",
+      "product_url": "https://kwery.co/use-cases/competitor-price-monitoring",
+      "pricing_url": "https://kwery.co/pricing",
+      "monthly_eur": 79.0,
+      "annual_discount_pct": 20.0,
+      "included_credits": 17000,
+      "overage_eur_per_1000": 4.65,
+      "free_credits": 1000,
+      "free_credit_note": "1,000 one-time credits, no credit card required, credits do not expire.",
+      "plans": [
+        {
+          "name": "Starter",
+          "monthly_eur": 79.0,
+          "included_credits": 17000,
+          "overage_eur_per_1000": 4.65
+        },
+        {
+          "name": "Growth S",
+          "monthly_eur": 399.0,
+          "included_credits": 100000,
+          "overage_eur_per_1000": 3.99
+        },
+        {
+          "name": "Growth M",
+          "monthly_eur": 699.0,
+          "included_credits": 200000,
+          "overage_eur_per_1000": 3.5
+        },
+        {
+          "name": "Growth L",
+          "monthly_eur": 999.0,
+          "included_credits": 400000,
+          "overage_eur_per_1000": 2.5
+        }
+      ],
+      "skus_per_credit": {
+        "amazon": 4,
+        "walmart_ebay_google_shopping_aliexpress_rakuten": 2,
+        "other_sources": 1
+      },
+      "source_count": 27,
+      "rest_api": true,
+      "mcp_server": true,
+      "mcp_endpoint": "https://api.kwery.co/mcp",
+      "webhooks": "Signed HMAC-SHA256 batch webhooks with per-job secret, timestamp and delivery ID.",
+      "scheduled_checks_included": true,
+      "alerts_included": false,
+      "alert_channels": [],
+      "stock_state": true,
+      "map_exception_flags": false,
+      "coverage": "GTIN, EAN, ASIN, product ID or URL lookups across 27 marketplace and price-comparison sources listed on the pricing and API pages. The MCP page showed 26 at check time. Amazon counts 4 SKUs per credit, Walmart, eBay, Google Shopping, AliExpress and Rakuten count 2, and other sources count 1.",
+      "best_for": "API-first teams whose 500 SKUs are sold on major marketplaces and price comparison sites, want normalized offer, buy-box, promo and stock data, and will run their own alerting and repricing logic.",
+      "key_tradeoff": "Priced in EUR with credit limits and overage rates; focused on supported marketplaces and comparison sources rather than arbitrary DTC storefronts; no built-in MAP review workflow or end-user alerting is described on the competitor monitoring page.",
+      "when_to_skip": "Your 500 SKUs are mostly on independent DTC sites or niche stores outside the 27-source library, or you want email, Slack and webhook alerts and a MAP review queue included without building them yourself.",
+      "source_urls": [
+        "https://kwery.co/use-cases/competitor-price-monitoring",
+        "https://kwery.co/pricing",
+        "https://kwery.co/api",
+        "https://kwery.co/developers/mcp",
+        "https://kwery.co/developers/webhooks"
+      ],
+      "verification_notes": [
+        "Live pricing page on 2026-12-23 lists a free tier of 1,000 credits with no card, Starter at EUR 79/month with 17,000 credits, Growth S at EUR 399/month with 100,000 credits, Growth M at EUR 699/month with 200,000 credits, Growth L at EUR 999/month with 400,000 credits, 20% off annual billing, rollover credits that never expire, and overage rates of EUR 4.65, 3.99, 3.50 and 2.50 per 1,000 credits.",
+        "Live pricing page states one credit resolves one SKU on one source, four on Amazon, two on Walmart, eBay, Google Shopping, AliExpress and Rakuten, and one on other sources. Cache hits and failed lookups cost 0 credits.",
+        "The competitor monitoring use case page lists 27 marketplaces, plans from EUR 79/month and 1,000 one-time free credits. The API page lists 27 marketplaces and catalog modeling with configurable frequency. The MCP page at https://kwery.co/developers/mcp showed 26 marketplaces at check time and a remote MCP endpoint at https://api.kwery.co/mcp.",
+        "The webhooks page describes signed HMAC-SHA256 batch deliveries to a callback URL. The monitoring page says to feed kwery into your own repricer, alerting or BI stack."
+      ]
+    },
+    {
+      "id": "apify-nexgendata-competitor-price-monitor",
+      "name": "Competitor Price Monitoring by NexGenData (Apify)",
+      "maker": "NexGenData on Apify",
+      "is_ours": false,
+      "category": "apify_pay_per_result_actor",
+      "pricing_model": "pay_per_observation",
+      "product_url": "https://apify.com/nexgendata/competitor-price-monitor",
+      "per_1000_observations_usd": 25.0,
+      "price_per_observation_usd": 0.025,
+      "actor_start_usd": 0.00005,
+      "apify_platform_fee_note": "Apify platform plan is separate. Free plan includes $5 monthly usage credits; Starter is $19/month and includes $19 of usage with pay as you go.",
+      "rest_api": true,
+      "mcp_server": true,
+      "mcp_endpoint": "https://mcp.apify.com",
+      "scheduled_checks_included": false,
+      "alerts_included": false,
+      "alert_channels": [
+        "Apify webhooks or external automation"
+      ],
+      "stock_state": false,
+      "map_exception_flags": false,
+      "coverage": "Product-name search on Amazon and Bing Shopping, or any retailer product page URL that shows a price in its HTML. Loads URL pages in a real browser and reports unpriced pages without billing them.",
+      "best_for": "Teams already using Apify that want pay-per-result checks without a monthly SKU contract, especially Amazon and Bing Shopping offer comparisons by product name or low-frequency URL checks.",
+      "key_tradeoff": "Bills per priced offer delivered, so frequent checks of 500 SKUs scale linearly. The actor page says it does not diff against the previous run inside the actor and does not include a hosted dashboard or alerting; you schedule runs, store datasets and compare rows yourself. Row fields listed do not include stock status.",
+      "when_to_skip": "You need 4 checks per day for 500 SKUs on a flat budget, built-in stock-out and MAP review alerts, or the total paid-offer volume makes $0.025 per offer more expensive than a flat plan.",
+      "source_urls": [
+        "https://apify.com/nexgendata/competitor-price-monitor",
+        "https://apify.com/pricing",
+        "https://api.apify.com/v2/acts/nexgendata~competitor-price-monitor"
+      ],
+      "verification_notes": [
+        "Live actor page on 2026-12-23 lists pricing from $25.00 per 1,000 price observations, $0.025 per price observation, $0.00005 actor start, no subscription and no SKU cap. The page example says checking 500 product URLs once a day is about $12.50/day when every page shows a price, or about $375 for a 30-day month at once daily.",
+        "Actor page FAQ on 2026-12-23 says it does not diff against the previous run inside the actor; schedule it on Apify, keep datasets and compare price by URL or ASIN. Slack requires Apify webhook integration with your own incoming webhook. Row fields listed are productName, price, originalPrice, store, domain, url, asin, rating, reviewCount, sponsored, source and query.",
+        "Apify API metadata on 2026-12-23 shows pay-per-event history ending at $0.025 per dataset item plus $0.00005 actor start, 305 total runs, 5 total users, 1 user in the last 30 days, 0 reviews and last modification on 2026-11-05.",
+        "Apify pricing page on 2026-12-23 lists Free at $0 with $5 monthly usage credits, Starter at $19/month with $19 usage, Scale at $199/month and Business at $999/month."
+      ]
+    },
+    {
+      "id": "apify-herazur-sku-price-stock-watch",
+      "name": "Competitor Price and Stock Monitor by SKU (herazur on Apify)",
+      "maker": "Furkan Toluç (herazur) on Apify",
+      "is_ours": false,
+      "category": "apify_pay_per_result_actor",
+      "pricing_model": "pay_per_row",
+      "product_url": "https://apify.com/herazur/sku-price-stock-watch",
+      "openapi_url": "https://apify.com/herazur/sku-price-stock-watch/api/openapi",
+      "per_1000_rows_usd": 1.0,
+      "price_per_row_usd": 0.001,
+      "apify_platform_fee_note": "Apify platform usage is billed separately from the $1 per 1,000 delivered rows charge.",
+      "billing_modes": [
+        "snapshot",
+        "changes"
+      ],
+      "rest_api": true,
+      "mcp_server": true,
+      "mcp_endpoint": "https://mcp.apify.com",
+      "scheduled_checks_included": false,
+      "alerts_included": false,
+      "alert_channels": [
+        "Apify webhooks or external automation"
+      ],
+      "stock_state": true,
+      "map_exception_flags": false,
+      "coverage": "Shopify product pages and WooCommerce public Store API items only. Supports up to 100 SKU mappings per run, variant selectors and a changes mode that compares against a saved baseline.",
+      "best_for": "Shopify and WooCommerce catalogs already managed in Apify where you want a low per-row rate, optional changes-only billing and a compact output contract (herazur.offer-check.v1).",
+      "key_tradeoff": "New actor with a very small track record, no arbitrary non-Shopify or non-WooCommerce pages, and Apify platform usage is extra. Changes mode bills only delivered rows, so cost depends on how often prices or stock actually change.",
+      "when_to_skip": "Your competitors run on other platforms, you need a long track record, or you want built-in email, Slack and MAP workflows without assembling them in Apify.",
+      "source_urls": [
+        "https://apify.com/herazur/sku-price-stock-watch",
+        "https://apify.com/herazur/sku-price-stock-watch/api/openapi",
+        "https://api.apify.com/v2/acts/herazur~sku-price-stock-watch"
+      ],
+      "verification_notes": [
+        "Live actor page and API metadata on 2026-12-23 list $1.00 per 1,000 offer rows ($0.001 per delivered row), Apify platform usage billed separately, and no row charge for a changes run with zero deliveries.",
+        "Actor page on 2026-12-23 says it uses the public Shopify Ajax Product API and WooCommerce Store API, supports up to 100 mappings, snapshot or changes mode, change rows with previous price and previous stock status, and stable contract herazur.offer-check.v1.",
+        "Actor page and API metadata on 2026-12-23 show 1 total user, 0 monthly active users, 0 reviews, 19 total runs, created 2026-12-01 and last modified 2026-12-19."
+      ]
+    },
+    {
+      "id": "string",
+      "name": "String Web Access API",
+      "maker": "String",
+      "is_ours": false,
+      "category": "web_access_api",
+      "pricing_model": "usage_balance",
+      "product_url": "https://usestring.ai/use-cases/competitor-monitoring",
+      "pricing_url": "https://usestring.ai/pricing",
+      "starter_monthly_usd": 19.0,
+      "free_credit_usd_work_email": 5.0,
+      "free_credit_usd_personal_email": 1.0,
+      "rates_per_1000_usd": {
+        "standard_fetch": 0.25,
+        "premium_fetch": 2.4,
+        "standard_browser_render": 1.2,
+        "premium_browser_render": 4.8
+      },
+      "rest_api": true,
+      "mcp_server": true,
+      "mcp_endpoint": "https://docs.usestring.ai/mcp/remote",
+      "scheduled_checks_included": false,
+      "alerts_included": false,
+      "alert_channels": [
+        "n8n, Zapier, Slack or your own automation"
+      ],
+      "stock_state": true,
+      "map_exception_flags": false,
+      "coverage": "Any public product page as JSON, including sites that block scrapers, according to String's own use case and benchmark pages. Handles Shopify, Amazon, Walmart, Best Buy and other retail sites.",
+      "best_for": "Teams with engineering capacity whose competitors are on bot-protected retail sites and who want a fetch and parse API to plug into their own scheduler, change detection and alerting.",
+      "key_tradeoff": "It is a web access API, not a finished price monitor: you build scheduling, price diffing, stock-out logic, MAP checks and alerts. Premium proxies and browser renders cost much more per 1,000 requests. String's 99.8% benchmark figure is self-published and was not independently verified here.",
+      "when_to_skip": "You want a ready-made 500-SKU monitor with alerts and MAP flags, or your budget is fixed and you cannot manage usage-based balance top-ups.",
+      "source_urls": [
+        "https://usestring.ai/use-cases/competitor-monitoring",
+        "https://usestring.ai/pricing"
+      ],
+      "verification_notes": [
+        "Live pricing page on 2026-12-23 lists Free at $0 with no card ($5 credit with a work email, $1 with a personal email, up to 20,000 standard fetches once), Starter at $19/month, Growth at $99/month, Scale at $499/month, Volume at $999/month and Enterprise from $2,500/month.",
+        "Live rates per 1,000 successful requests on 2026-12-23: standard fetch $0.25, premium fetch $2.40, standard browser render $1.20, premium browser render $4.80, search $1.20. The monthly fee is added to your balance and unused credit rolls over on paid plans.",
+        "Use case page on 2026-12-23 says String returns any product page or just its price and stock as JSON on Amazon, Walmart and Best Buy. It cites a November 20, 2026 self-published benchmark of 99.8% success across 100 bot-protected sites. The page gives an October 2026 example: 2,000 product pages a day with 1 in 10 on the premium proxy costs $27.90/month on Starter.",
+        "Use case page shows an n8n workflow where you schedule fetches, compare old and new values, write rows back to a sheet and alert Slack or email. It links an MCP remote server at https://docs.usestring.ai/mcp/remote."
+      ]
+    },
+    {
+      "id": "octoparse-data-service",
+      "name": "Octoparse E-commerce Price Intelligence Data Feeds",
+      "maker": "Octoparse",
+      "is_ours": false,
+      "category": "managed_data_service",
+      "pricing_model": "managed_service",
+      "product_url": "https://www.octoparse.com/data-service/competitor-price-monitoring",
+      "pricing_url": "https://www.octoparse.com/pricing",
+      "managed_recurring_from_usd": 599.0,
+      "managed_project_from_usd": 699.0,
+      "self_serve_basic_from_usd": 19.0,
+      "self_serve_standard_from_usd": 69.0,
+      "free_sample": true,
+      "free_sample_turnaround": "1 to 2 business days after scope confirmation",
+      "refresh_cadence": "Hourly or daily",
+      "rest_api": true,
+      "mcp_server": true,
+      "scheduled_checks_included": true,
+      "alerts_included": false,
+      "alert_channels": [
+        "Delivery to your stack; alerting configured on your side"
+      ],
+      "stock_state": true,
+      "map_exception_flags": false,
+      "coverage": "Managed extraction, product matching, normalization and delivery for Amazon, Shopify, Shopee, Temu, Lazada, Walmart and regional DTC sites. Vendor claims 1M+ websites and 99.9% SLA-backed delivery.",
+      "best_for": "Enterprise pricing and data teams that need done-for-you matching and feeds delivered to Snowflake, BigQuery, S3, a REST API, webhook, CSV, JSON or a database, and can pay for managed delivery and QA.",
+      "key_tradeoff": "Starts from $599/month recurring or $699 per project for the managed data service, and pricing scales with source count, SKU volume, matching complexity and cadence. A free scoped sample takes 1 to 2 business days. It is far above a $49/month self-serve budget, and hourly or daily cadence is not a 4-times-per-day guarantee.",
+      "when_to_skip": "You have a small team, a sub-$100 budget, or you want to start in minutes without a scoping call.",
+      "source_urls": [
+        "https://www.octoparse.com/data-service/competitor-price-monitoring",
+        "https://www.octoparse.com/pricing"
+      ],
+      "verification_notes": [
+        "Live data service page on 2026-12-23 lists a managed E-commerce Price Intelligence Data Feeds service with a free scoped sample in 1 to 2 business days, hourly or daily refresh, 99.9% SLA-backed delivery (vendor claim), and pricing from $699/project or $599/month recurring.",
+        "Delivery destinations listed on 2026-12-23: Snowflake, BigQuery, AWS S3, REST API, webhook, database push, CSV, JSON, Excel and scheduled download. The page says pricing scales with source count, SKU volume, matching complexity and refresh cadence.",
+        "Live Octoparse pricing page on 2026-12-23 lists self-serve plans: Free with 2,000 rows/month, Basic at $19/month with 10,000 rows/month, Standard from $69/month and Professional at $249/month. These self-serve plans are separate from the managed data service above."
+      ]
+    }
+  ],
+  "other_cited_sources": [
+    {
+      "id": "webdatainsights",
+      "name": "WebDataInsights",
+      "url": "https://webdatainsights.com/blogs/real-time-ecommerce-pricing-api/",
+      "type": "agency_guide_and_custom_quote_service",
+      "note": "The cited page is a blog guide updated June 6, 2026. It describes custom data services and sends visitors to a custom quote form. No self-serve API price or public plan was listed on the page when checked on 2026-12-23.",
+      "public_self_serve_price": null
+    }
+  ],
+  "cited_third_party_sources": [
+    "https://apify.com/nexgendata/competitor-price-monitor",
+    "https://webdatainsights.com/blogs/real-time-ecommerce-pricing-api/",
+    "https://usestring.ai/use-cases/competitor-monitoring",
+    "https://www.octoparse.com/data-service/competitor-price-monitoring",
+    "https://apify.com/herazur/sku-price-stock-watch/api/openapi",
+    "https://kwery.co/use-cases/competitor-price-monitoring"
+  ],
+  "sources": [
+    {
+      "url": "https://pricesentry.listingrail.com/",
+      "label": "PriceSentry home page",
+      "role": "our product and free 5-URL checker"
+    },
+    {
+      "url": "https://pricesentry.listingrail.com/pricing",
+      "label": "PriceSentry pricing",
+      "role": "our plans and trial terms"
+    },
+    {
+      "url": "https://pricesentry.listingrail.com/mcp",
+      "label": "PriceSentry MCP and REST API page",
+      "role": "our API access and MCP setup"
+    },
+    {
+      "url": "https://pricesentry.listingrail.com/openapi.json",
+      "label": "PriceSentry OpenAPI document",
+      "role": "our public REST endpoints and auth"
+    },
+    {
+      "url": "https://pricesentry.listingrail.com/mcp/tools",
+      "label": "PriceSentry MCP tools listing",
+      "role": "our 5 MCP tool names"
+    },
+    {
+      "url": "https://apify.com/nexgendata/competitor-price-monitor",
+      "label": "Competitor Price Monitoring by NexGenData",
+      "role": "Apify competitor actor page"
+    },
+    {
+      "url": "https://apify.com/herazur/sku-price-stock-watch",
+      "label": "Competitor Price and Stock Monitor by SKU",
+      "role": "Apify alternative actor page"
+    },
+    {
+      "url": "https://apify.com/herazur/sku-price-stock-watch/api/openapi",
+      "label": "herazur actor OpenAPI page",
+      "role": "cited source and API definition"
+    },
+    {
+      "url": "https://apify.com/pricing",
+      "label": "Apify pricing",
+      "role": "Apify platform plans"
+    },
+    {
+      "url": "https://api.apify.com/v2/acts/nexgendata~competitor-price-monitor",
+      "label": "Apify API metadata for NexGenData actor",
+      "role": "actor stats and pricing events"
+    },
+    {
+      "url": "https://api.apify.com/v2/acts/herazur~sku-price-stock-watch",
+      "label": "Apify API metadata for herazur actor",
+      "role": "actor stats and pricing events"
+    },
+    {
+      "url": "https://kwery.co/use-cases/competitor-price-monitoring",
+      "label": "kwery competitor price monitoring use case",
+      "role": "cited source and feature description"
+    },
+    {
+      "url": "https://kwery.co/pricing",
+      "label": "kwery pricing",
+      "role": "kwery plans, credits and overage rates"
+    },
+    {
+      "url": "https://kwery.co/api",
+      "label": "kwery API page",
+      "role": "kwery API workflow and source coverage"
+    },
+    {
+      "url": "https://kwery.co/developers/mcp",
+      "label": "kwery MCP server page",
+      "role": "kwery remote MCP endpoint"
+    },
+    {
+      "url": "https://kwery.co/developers/webhooks",
+      "label": "kwery webhooks page",
+      "role": "kwery signed batch delivery"
+    },
+    {
+      "url": "https://usestring.ai/use-cases/competitor-monitoring",
+      "label": "String competitor monitoring use case",
+      "role": "cited source and workflow"
+    },
+    {
+      "url": "https://usestring.ai/pricing",
+      "label": "String pricing",
+      "role": "String plans and request rates"
+    },
+    {
+      "url": "https://www.octoparse.com/data-service/competitor-price-monitoring",
+      "label": "Octoparse E-commerce Price Intelligence Data Feeds",
+      "role": "cited source and managed service terms"
+    },
+    {
+      "url": "https://www.octoparse.com/pricing",
+      "label": "Octoparse pricing",
+      "role": "Octoparse self-serve plans"
+    },
+    {
+      "url": "https://webdatainsights.com/blogs/real-time-ecommerce-pricing-api/",
+      "label": "WebDataInsights real-time e-commerce pricing API guide",
+      "role": "cited background guide"
+    },
+    {
+      "url": "https://www.taylorstitch.com/products/jack-in-smoke-oxford-2601",
+      "label": "Taylor Stitch product page used for live checker test",
+      "role": "public product URL for PriceSentry free check test"
+    }
+  ]
+}
